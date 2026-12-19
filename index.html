@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>प्रबुद्ध क्रिएशन | मराठी डिजिटल स्टोअर</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ea580c;      /* केशरी / मराठी पारंपारिक रंग */
+      --primary-dark: #c2410c;
+      --bg: #fffaf5;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --whatsapp: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #ea580c, #9a3412);
+      color: white;
+      padding: 2.5rem 1.2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 0.7rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-btns a {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      text-decoration: none;
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      border-left: 5px solid var(--primary);
+      padding-left: 0.75rem;
+      color: #7c2d12;
+    }
+
+    /* Products Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      border: 1px solid #fed7aa;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-banner {
+      height: 140px;
+      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      color: var(--primary-dark);
+    }
+
+    .card-body {
+      padding: 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffedd5;
+      color: #9a3412;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      width: fit-content;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #fed7aa;
+    }
+
+    .price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .old-price {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+      margin-left: 0.3rem;
+      font-weight: 400;
+    }
+
+    .btn-buy {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-buy:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Custom Song Form */
+    .form-box {
+      background: white;
+      border-radius: 16px;
+      padding: 1.8rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      border: 1px solid #fed7aa;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: var(--whatsapp);
+      color: white;
+      border: none;
+      padding: 0.85rem;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Payment Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 1.8rem;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .upi-box {
+      background: #fff7ed;
+      border: 1px dashed var(--primary);
+      padding: 0.8rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      font-weight: 700;
+      color: #9a3412;
+      word-break: break-all;
+    }
+
+    .btn-close {
+      margin-top: 0.8rem;
+      background: #e5e7eb;
+      color: #374151;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #1f2937;
+      color: #d1d5db;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>प्रबुद्ध क्रिएशन</h1>
+    <p>मराठी सुविचार, बॅनर टेम्प्लेट्स, लग्नपत्रिका डिझाइन्स आणि तुमच्या नावाने कस्टम AI मराठी गाणी</p>
+    <div class="nav-btns">
+      <a href="#templates">बॅनर व सुविचार</a>
+      <a href="#wedding">लग्नपत्रिका डिझाइन्स</a>
+      <a href="#custom-song">कस्टम गाणे ऑर्डर करा</a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Section 1: Templates -->
+    <h2 class="section-title" id="templates">मराठी सुविचार व बॅनर टेम्प्लेट्स</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-banner">📝</div>
+        <div class="card-body">
+          <span class="badge">रेडीमेड डिजिटल पॅक</span>
+          <h3>१००+ मराठी सुविचार पॅक</h3>
+          <p>Facebook, Instagram आणि WhatsApp स्टेटससाठी आकर्षक आणि हाय-क्वालिटी मराठी सुविचार (Canva + PNG).</p>
+          <div class="price-row">
+            <div><span class="price">₹९९</span><span class="old-price">₹२९९</span></div>
+            <button class="btn-buy" onclick="openPayModal('१००+ मराठी सुविचार पॅक', '99')">खरेदी करा</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-banner">🎉</div>
+        <div class="card-body">
+          <span class="badge">एडिटेबल फाईल्स</span>
+          <h3>सण व वाढदिवस बॅनर पॅक</h3>
+          <p>वाढदिवस, श्रद्धांजली आणि मराठी सणांसाठी २५+ रेडीमेड बॅनर डिझाइन्स. मोबाइलवर सहज नाव व फोटो बदला.</p>
+          <div class="price-row">
+            <div><span class="price">₹१४९</span><span class="old-price">₹३९९</span></div>
+            <button class="btn-buy" onclick="openPayModal('सण व वाढदिवस बॅनर पॅक', '149')">खरेदी करा</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Wedding Cards -->
+    <h2 class="section-title" id="wedding">डिजिटल लग्नपत्रिका डिझाइन्स</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-banner">💌</div>
+        <div class="card-body">
+          <span class="badge">मराठी पारंपारिक</span>
+          <h3>रॉयल मराठी लग्नपत्रिका (फोटो)</h3>
+          <p>WhatsApp वर पाठवण्यासाठी सुंदर डिजिटल लग्नपत्रिका. तुमच्या नावासह व लग्नाच्या वेळेनुसार २४ तासांत रेडी.</p>
+          <div class="price-row">
+            <div><span class="price">₹१९९</span><span class="old-price">₹४९९</span></div>
+            <button class="btn-buy" onclick="openPayModal('रॉयल मराठी लग्नपत्रिका', '199')">ऑर्डर करा</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-banner">🎬</div>
+        <div class="card-body">
+          <span class="badge">व्हिडिओ इन्व्हिटेशन</span>
+          <h3>HD व्हिडिओ लग्नपत्रिका</h3>
+          <p>बॅकग्राउंड मराठी संगीतासह ३० ते ४५ सेकंदांची आकर्षक लग्नपत्रिका व्हिडिओ क्लिप.</p>
+          <div class="price-row">
+            <div><span class="price">₹३९९</span><span class="old-price">₹७९९</span></div>
+            <button class="btn-buy" onclick="openPayModal('HD व्हिडिओ लग्नपत्रिका', '399')">ऑर्डर करा</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Custom AI Marathi Song -->
+    <h2 class="section-title" id="custom-song">कस्टम AI मराठी गाणे बनवून घ्या (₹२९९ पासून)</h2>
+    <div class="form-box">
+      <p style="margin-bottom: 1.2rem; color: #4b5563; font-size: 0.95rem;">
+        वाढदिवस, लग्न, अ‍ॅनिव्हर्सरी किंवा खास व्यक्तीच्या नावाने स्वतःचे ओरिजिनल मराठी गाणे तयार करा. खालील माहिती भरा आणि WhatsApp वर ऑर्डर पाठवा.
+      </p>
+      <form onsubmit="sendSongOrder(event)">
+        <div class="form-group">
+          <label>तुमचे नाव</label>
+          <input type="text" id="custName" placeholder="उदा. प्रबुद्ध धनगर" required>
+        </div>
+        <div class="form-group">
+          <label>गाणे कोणासाठी आणि कोणत्या प्रसंगासाठी?</label>
+          <select id="occasion">
+            <option value="वाढदिवस गाणे (₹२९९)">वाढदिवस गाणे (₹२९९)</option>
+            <option value="लग्न / अ‍ॅनिव्हर्सरी गाणे (₹४९९)">लग्न / अ‍ॅनिव्हर्सरी गाणे (₹४९९)</option>
+            <option value="श्रद्धांजली / आठवण गीत (₹३९९)">श्रद्धांजली / आठवण गीत (₹३९९)</option>
+            <option value="व्यवसाय / शॉप प्रमोशन गाणे (₹४९९)">व्यवसाय / शॉप प्रमोशन गाणे (₹४९९)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>गाण्यात ज्यांची नावे घ्यायची आहेत</label>
+          <input type="text" id="songNames" placeholder="उदा. आर्या, मम्मी, पप्पा" required>
+        </div>
+        <div class="form-group">
+          <label>गाण्याबद्दल खास माहिती किंवा आठवण</label>
+          <textarea id="songDetails" rows="3" placeholder="गाण्याची स्टाइल (आनंदी, भावूक, डीजे इ.) किंवा काही खास ओळी लिहा..."></textarea>
+        </div>
+        <button type="submit" class="btn-whatsapp">WhatsApp वर ऑर्डर पाठवा 💬</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal" id="payModal">
+    <div class="modal-content">
+      <h3 id="modalTitle" style="margin-bottom: 0.4rem;">पेमेंट करा</h3>
+      <p style="font-size: 0.9rem; color: #6b7280;">किंमत: <strong id="modalPrice" style="color:#111827;"></strong></p>
+
+      <div class="upi-box">
+        UPI ID: <span id="upiIdText">तुमचा-UPI-ID@okaxis</span>
+      </div>
+
+      <p style="font-size: 0.85rem; color: #4b5563; margin-bottom: 1rem;">
+        १. खालील बटनावरून PhonePe / GPay ने पेमेंट करा.<br>
+        २. पेमेंटचा स्क्रीनशॉट आम्हाला WhatsApp वर पाठवा, लगेच डाउनलोड लिंक मिळेल.
+      </p>
+
+      <a id="upiDeepLink" href="#" class="btn-buy" style="display:block; margin-bottom: 0.6rem;">UPI अ‍ॅपने पेमेंट करा</a>
+      <a id="waConfirmLink" href="#" target="_blank" class="btn-buy" style="display:block; background:#16a34a;">स्क्रीनशॉट WhatsApp करा</a>
+      <button class="btn-close" onclick="closePayModal()">बंद करा</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© २०२६ प्रबुद्ध क्रिएशन | सर्व हक्क राखीव</p>
+  </footer>
+
+  <script>
+    // इथे तुमचा खरा WhatsApp नंबर आणि UPI ID टाका
+    const MY_WHATSAPP = "919322044474"; // 91 नंतर तुमचा 10 अंकी नंबर
+    const MY_UPI_ID   = "prabuddhadhagar4-1@okicici"; // तुमचा खरा UPI ID
+
+    document.getElementById("upiIdText").innerText = MY_UPI_ID;
+
+    function openPayModal(productName, price) {
+      document.getElementById("modalTitle").innerText = productName;
+      document.getElementById("modalPrice").innerText = "₹" + price;
+
+      const upiUrl = `upi://pay?pa=${MY_UPI_ID}&pn=PrabuddhaCreation&am=${price}&cu=INR&tn=${encodeURIComponent(productName)}`;
+      document.getElementById("upiDeepLink").href = upiUrl;
+
+      const waText = `नमस्कार प्रबुद्ध क्रिएशन! मला "${productName}" (₹${price}) खरेदी करायचे आहे. मी पेमेंट करत आहे.`;
+      document.getElementById("waConfirmLink").href = `https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+
+      document.getElementById("payModal").style.display = "flex";
+    }
+
+    function closePayModal() {
+      document.getElementById("payModal").style.display = "none";
+    }
+
+    function sendSongOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value;
+      const occasion = document.getElementById("occasion").value;
+      const songNames = document.getElementById("songNames").value;
+      const details = document.getElementById("songDetails").value;
+
+      const msg = `*नवीन कस्टम AI गाण्याची ऑर्डर*%0A%0A` +
+                  `*नाव:* ${encodeURIComponent(name)}%0A` +
+                  `*प्रकार:* ${encodeURIComponent(occasion)}%0A` +
+                  `*गाण्यातील नावे:* ${encodeURIComponent(songNames)}%0A` +
+                  `*खास माहिती:* ${encodeURIComponent(details || "नाही")}`;
+
+      window.open(`https://wa.me/${MY_WHATSAPP}?text=${msg}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
